@@ -1,95 +1,153 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07111f">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>JARVIS · Local AI</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10091e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>JARVIS · Command Center</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<header class="topbar">
-  <div class="brand"><div class="reactor"><span></span></div><div><strong>J.A.R.V.I.S.</strong><small>PERSONAL LOCAL INTELLIGENCE</small></div></div>
-  <div class="online"><i></i><span id="runtimeBadge">RUNTIME NOT LOADED</span></div>
-</header>
-<section class="hero">
-  <div class="eyebrow">PRIVATE · ON-DEVICE · YOURS</div>
-  <h1>Good evening.</h1>
-  <p>ระบบผู้ช่วย AI ส่วนตัวที่ประมวลผลโมเดลบนอุปกรณ์ของคุณ</p>
-  <div class="hero-grid">
-    <div class="metric"><span>AI ENGINE</span><b id="engineMetric">NOT READY</b></div>
-    <div class="metric"><span>ACTIVE SKILLS</span><b id="skillMetric">4</b></div>
-    <div class="metric"><span>MEMORY ITEMS</span><b id="memoryMetric">0</b></div>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="side-brand"><div class="brand-reactor">◉</div><div><b>JARVIS</b><small>COMMAND CENTER</small></div><button class="close-side" id="closeSide" aria-label="ปิดเมนู">×</button></div>
+  <div class="side-caption">WORKSPACE</div>
+  <nav class="side-nav">
+    <button class="side-link active" data-view="dashboard"><span>▦</span> Command Center</button>
+    <button class="side-link" data-view="brain"><span>◈</span> AI Core</button>
+    <button class="side-link" data-view="agents"><span>♙</span> Agents <i>6</i></button>
+    <button class="side-link" data-view="tasks"><span>☷</span> Tasks <i>3</i></button>
+    <button class="side-link" data-view="project"><span>✧</span> New Project</button>
+    <button class="side-link" data-view="calendar"><span>▦</span> Calendar</button>
+    <button class="side-link" data-view="memory"><span>▤</span> Memory</button>
+    <button class="side-link" data-view="chat"><span>▢</span> Conversations</button>
+    <button class="side-link" data-view="knowledge"><span>◇</span> Knowledge Base</button>
+    <button class="side-link" data-view="skills"><span>⚒</span> Tools & Skills <i id="sideSkillCount">6</i></button>
+    <button class="side-link" data-view="workflows"><span>⌘</span> Workflows</button>
+    <button class="side-link" data-view="security"><span>⬡</span> Security</button>
+    <button class="side-link" data-view="settings"><span>⚙</span> Settings</button>
+  </nav>
+  <div class="voice-card"><div class="side-caption">VOICE STATUS</div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="voice-state">STANDBY · LOCAL</div><button id="voiceButton" class="voice-button">◉ &nbsp; Voice interface</button></div>
+  <div class="side-foot"><span class="status-dot"></span> LOCAL SYSTEM · PRIVATE</div>
+</aside>
+<div class="main-area">
+<header class="topbar"><button id="menuButton" class="menu-button" aria-label="เปิดเมนู">☰</button><div class="top-status"><span class="status-dot"></span> SYSTEM STATUS <b>OPTIMAL</b></div><div class="clock"><small id="dateText">กำลังโหลดวันที่…</small><strong id="clockText">--:--:--</strong></div><div class="top-actions"><div class="theme-picker" aria-label="เปลี่ยนสีธีม"><span>THEME</span><button class="theme-swatch violet active" data-hue="0" aria-label="ม่วง"></button><button class="theme-swatch blue" data-hue="-70" aria-label="ฟ้า"></button><button class="theme-swatch green" data-hue="-140" aria-label="เขียว"></button><button class="theme-swatch gold" data-hue="125" aria-label="ทอง"></button><button class="theme-swatch rose" data-hue="50" aria-label="ชมพู"></button></div><button aria-label="ค้นหา">⌕</button><button aria-label="การแจ้งเตือน">♧</button><button aria-label="ตั้งค่า" data-view="settings">⚙</button><span class="operator">OPERATOR <b>●</b></span></div></header>
+<main class="content">
+<section id="view-dashboard" class="view active">
+  <div class="welcome-line"><div><span class="kicker">PERSONAL INTELLIGENCE NETWORK</span><h1>Command Center</h1><p>ภาพรวมระบบผู้ช่วยอัจฉริยะ JARVIS ของคุณ</p></div><span class="live-pill"><i></i> LIVE OVERVIEW</span></div>
+  <div class="dashboard-grid">
+    <section class="panel core-panel"><div class="panel-label">JARVIS AI CORE <span>v0.8 · LOCAL-FIRST</span></div><div class="orb-stage"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="orb-grid"></div><div class="core-orb"><div class="orb-inner"><span>J.A.R.V.I.S.</span><small>AI CORE</small><em>LOCAL INTELLIGENCE</em></div></div><div class="orb-particle p1"></div><div class="orb-particle p2"></div><div class="orb-particle p3"></div></div><div class="core-foot"><span><i class="status-dot"></i> CORE STANDBY</span><span>LOCAL RUNTIME</span></div></section>
+    <section class="panel status-panel"><div class="panel-title">SYSTEM OVERVIEW <span>● LIVE</span></div><div class="status-list"><div><b class="status-icon cyan">◈</b><span>AI Core<small id="dashEngine">Not loaded</small></span><strong>STANDBY</strong></div><div><b class="status-icon purple">▤</b><span>Memory<small id="dashMemory">0 stored</small></span><strong>LOCAL</strong></div><div><b class="status-icon green">◉</b><span>Voice<small>Interface ready</small></span><strong>READY</strong></div><div><b class="status-icon gold">♙</b><span>Agents<small>Workspace modules</small></span><strong>6</strong></div><div><b class="status-icon cyan">⌘</b><span>Skills<small>Enabled capabilities</small></span><strong id="dashSkills">6</strong></div><div><b class="status-icon green">✓</b><span>System<small>Browser environment</small></span><strong>ONLINE</strong></div></div></section>
+    <section class="panel agent-panel"><div class="panel-title">AI AGENT NETWORK <a data-view="agents">VIEW ALL ↗</a></div><div class="agent-grid"><div class="agent"><b class="agent-symbol">⌘</b><span>Coding Agent<small>Standby</small></span><i></i></div><div class="agent"><b class="agent-symbol blue">⌕</b><span>Research Agent<small>Standby</small></span><i></i></div><div class="agent"><b class="agent-symbol purple">▤</b><span>Memory Agent<small>Ready</small></span><i></i></div><div class="agent"><b class="agent-symbol gold">◎</b><span>Browser Agent<small>Limited · iOS</small></span><i></i></div><div class="agent"><b class="agent-symbol">☷</b><span>Task Agent<small>Standby</small></span><i></i></div><div class="agent"><b class="agent-symbol green">⬡</b><span>System Agent<small>Standby</small></span><i></i></div></div></section>
+    <section class="panel timeline-panel"><div class="panel-title">MISSION TIMELINE <span>TODAY</span></div><div class="timeline"><div><time>NOW</time><i></i><span>JARVIS system online<small>Dashboard active</small></span><b>LIVE</b></div><div><time>—</time><i></i><span>Load local AI model<small>Requires user action</small><b class="pending">PENDING</b></span></div><div><time>—</time><i></i><span>Configure AI skills<small>Personal workspace</small><b class="pending">READY</b></span></div></div><button class="text-action" data-view="tasks">VIEW TASK CENTER →</button></section>
+    <section class="panel quick-panel"><div class="panel-title">QUICK COMMANDS</div><button data-view="chat">＋ &nbsp; Start Conversation</button><button data-view="brain">◈ &nbsp; Open AI Core</button><button data-view="skills">⚒ &nbsp; Manage Skills</button><button data-view="memory">▤ &nbsp; Open Memory</button></section>
+    <section class="panel monitor-panel"><div class="panel-title">DEVICE MONITOR <span>LIMITED METRICS</span></div><div class="monitor-note">iOS ไม่เปิดเผยข้อมูล CPU / RAM แบบเรียลไทม์ให้เว็บทั่วไป</div><div class="monitor-circles"><div><b>—</b><small>CPU</small></div><div><b>—</b><small>RAM</small></div><div><b id="storageMetric">—</b><small>STORAGE</small></div></div><span class="monitor-foot">Browser diagnostics only · no fabricated readings</span></section>
+    <section class="panel memory-panel"><div class="panel-title">MEMORY INSIGHTS <a data-view="memory">OPEN MEMORY ↗</a></div><div class="memory-visual"><div class="memory-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><strong id="memoryCountLarge">0</strong><small>MEMORY ITEMS</small><strong id="chatCount">0</strong><small>CHAT MESSAGES</small></div></div></section>
+    <section class="panel llm-panel"><div class="panel-title">LOCAL MODEL STATUS <span>WEBGPU</span></div><div class="model-status"><div><b>◈</b> WebLLM Runtime <small>Available after model load</small><em id="dashRuntime">NOT LOADED</em></div><div><b>◎</b> Browser WebGPU <small id="dashGpu">Checking capability…</small><em>DEVICE CHECK</em></div><div><b>▤</b> Local Memory <small>Browser storage</small><em>ON DEVICE</em></div></div></section>
   </div>
 </section>
-<nav class="nav">
-  <button class="navbtn active" data-view="chat">สนทนา</button>
-  <button class="navbtn" data-view="brain">สมอง AI</button>
-  <button class="navbtn" data-view="skills">Skills</button>
-  <button class="navbtn" data-view="memory">ความจำ</button>
-</nav>
-<main>
-<section id="view-chat" class="view active">
-  <div class="section-head"><div><span class="kicker">CORE INTERFACE</span><h2>AI Conversation</h2></div><span class="chip">LOCAL INFERENCE</span></div>
-  <div id="chatLog" class="chatlog">
-    <div class="bubble assistant"><span class="speaker">JARVIS</span><p>สวัสดีครับ ผมคือ JARVIS รุ่นทดลองที่ใช้โมเดล AI ภายในเบราว์เซอร์ เมื่อโหลดโมเดลสำเร็จแล้ว ข้อความจะถูกประมวลผลบนอุปกรณ์นี้ ไม่ส่งไปยัง AI API</p></div>
+<section id="view-chat" class="view"><div class="section-head"><div><span class="kicker">CORE INTERFACE</span><h2>AI Conversation</h2></div><span class="chip">LOCAL INFERENCE</span></div><div id="chatLog" class="chatlog"><div class="bubble assistant"><span class="speaker">JARVIS</span><p>สวัสดีครับ ผมคือ JARVIS รุ่นทดลองที่ใช้โมเดล AI ภายในเบราว์เซอร์ เมื่อโหลดโมเดลสำเร็จแล้ว ข้อความจะถูกประมวลผลบนอุปกรณ์นี้ ไม่ส่งไปยัง AI API</p></div></div><div id="thinking" class="thinking hidden"><span class="dots"></span> กำลังประมวลผล...</div><form id="chatForm" class="composer"><textarea id="messageInput" rows="1" placeholder="พิมพ์ข้อความถึง JARVIS..." aria-label="ข้อความถึง JARVIS"></textarea><button id="sendBtn" class="send" type="submit">➤</button></form><p class="hint">คำตอบสร้างจากโมเดลที่โหลดไว้ในอุปกรณ์ · อาจใช้เวลาตอบตามขนาดโมเดล</p><div class="chat-actions"><button id="clearChat" class="secondary" type="button">ล้างประวัติแชต</button><span id="chatSaveStatus" class="hint">บันทึกในอุปกรณ์นี้</span></div></section>
+<section id="view-brain" class="view"><div class="section-head"><div><span class="kicker">MODEL MANAGEMENT</span><h2>Core Brain</h2></div><span class="chip">WEBGPU</span></div><div class="panel model-panel"><div class="panel-top"><div class="model-icon">◈</div><div><b>Local Model Runtime</b><small>WebLLM · WebGPU · no inference API</small></div></div><label for="modelSelect">เลือกโมเดล</label><select id="modelSelect"><option value="Qwen3-0.6B-q4f16_1-MLC">Qwen3 0.6B · Q4 · รุ่นเล็กสำหรับทดสอบ</option></select><div class="model-note">เริ่มจาก Qwen3 0.6B ซึ่งอยู่ในรายการโมเดลที่ WebLLM รองรับอย่างเป็นทางการ แต่การทำงานยังขึ้นกับหน่วยความจำและข้อจำกัดของ Safari</div><button id="loadModel" class="primary">โหลดโมเดล AI</button><div class="progress-wrap"><div class="progress-track"><div id="progressBar"></div></div><p id="progressText">ยังไม่ได้โหลดโมเดล</p></div></div><div class="panel capability"><h3>ตรวจสอบอุปกรณ์</h3><div class="checkrow"><span>WebGPU</span><b id="gpuStatus" class="muted">กำลังตรวจสอบ…</b></div><div class="checkrow"><span>Browser storage</span><b id="storageStatus" class="muted">กำลังตรวจสอบ…</b></div><div class="checkrow"><span>Model runtime</span><b id="runtimeStatus" class="muted">ยังไม่โหลด</b></div></div><p class="disclaimer">การโหลดโมเดลครั้งแรกต้องใช้อินเทอร์เน็ตและอาจดาวน์โหลดข้อมูลหลาย GB หลังโหลดแล้วตัวโมเดลจะประมวลผลในเครื่อง อย่างไรก็ตาม iOS อาจปิดแท็บเมื่อใช้หน่วยความจำมาก</p></section>
+<section id="view-skills" class="view"><div class="section-head"><div><span class="kicker">CAPABILITY MANAGEMENT</span><h2>Tools & Skills</h2></div><span class="chip">2 LAYERS</span></div><div class="skill-title"><div><h3>General Skills</h3><p>ทักษะเสริมสำหรับงานเฉพาะด้าน</p></div><span class="pill">INSTALLABLE PROMPTS</span></div><div id="generalList" class="skill-list"></div><div class="skill-title"><div><h3>Core Brain Skills</h3><p>แนวทางความสามารถที่ส่งเข้า system prompt</p></div><span class="pill core">CORE</span></div><div id="coreList" class="skill-list"></div><div class="panel add-panel"><h3>เพิ่ม Skill Prompt</h3><input id="skillName" placeholder="ชื่อสกิล"><select id="skillType"><option value="general">General Skill</option><option value="core">Core Brain Skill</option></select><textarea id="skillPrompt" rows="3" placeholder="อธิบายว่าสกิลนี้ควรช่วย JARVIS อย่างไร"></textarea><button id="addSkill" class="primary">เพิ่มสกิล</button></div><p class="disclaimer">สกิลในรุ่นนี้เป็นคำสั่ง/แนวทางที่เพิ่มลงในบริบทของโมเดล ไม่ใช่การติดตั้งโค้ดภายนอกหรือการฝึกน้ำหนักโมเดลโดยตรง</p></section>
+<section id="view-memory" class="view"><div class="section-head"><div><span class="kicker">PERSONAL KNOWLEDGE</span><h2>Memory Center</h2></div><span class="chip">ON DEVICE</span></div><div class="panel add-panel"><h3>บันทึกความจำ</h3><textarea id="memoryInput" rows="4" placeholder="ข้อมูลที่ต้องการให้ JARVIS จำ..."></textarea><button id="saveMemory" class="primary">บันทึก</button></div><div class="memory-tools"><input id="memorySearch" placeholder="ค้นหาความจำ..."><button id="exportData" class="secondary">ส่งออกข้อมูล</button></div><div id="memoryList" class="memory-list"></div><p class="disclaimer">ความจำถูกเก็บไว้ในพื้นที่จัดเก็บของเบราว์เซอร์บนอุปกรณ์นี้ ควรส่งออกสำรองข้อมูลเป็นระยะ</p></section>
+<section id="view-agents" class="view">
+<div class="section-head"><div><span class="kicker">AGENT NETWORK</span><h2>AI Agents</h2></div><span class="chip">LOCAL ROLE MANAGER</span></div>
+<div class="panel"><p>จัดการบทบาทและเปิด/ปิด Agent ได้ในพื้นที่ของอุปกรณ์นี้ การเปิด Agent เป็นการกำหนดบทบาทให้ JARVIS ใช้ประกอบคำตอบ ยังไม่ใช่กระบวนการทำงานเบื้องหลังแบบอิสระ</p><div id="agentRegistry" class="agent-registry"></div><p id="agentStatus" class="hint">สถานะจะบันทึกในอุปกรณ์นี้</p></div></section>
+<section id="view-tasks" class="view">
+<div class="section-head"><div><span class="kicker">MISSION MANAGEMENT</span><h2>Task Center</h2></div><span class="chip">LOCAL TASKS</span></div>
+<div class="panel"><form id="taskForm" class="task-form"><label for="taskTitle">ชื่องาน</label><input id="taskTitle" maxlength="120" placeholder="เช่น วางแผนระบบ Memory" required><label for="taskDetails">รายละเอียด</label><textarea id="taskDetails" rows="3" maxlength="1000" placeholder="รายละเอียดหรือขั้นตอนที่ต้องทำ"></textarea><label for="taskPriority">ความสำคัญ</label><select id="taskPriority"><option value="ปกติ">ปกติ</option><option value="สูง">สูง</option><option value="ด่วน">ด่วน</option></select><button class="primary" type="submit">＋ เพิ่มภารกิจ</button></form><div class="task-toolbar"><strong>รายการภารกิจ</strong><span id="taskSummary" class="hint">0 งาน</span></div><div id="taskList" class="task-list"></div></div></section>
+<section id="view-calendar" class="view placeholder-view"><span class="kicker">SCHEDULE</span><h2>Calendar</h2><div class="panel"><p>ปฏิทินและกำหนดการจะเพิ่มในรุ่นถัดไป</p></div></section>
+<section id="view-knowledge" class="view placeholder-view"><span class="kicker">KNOWLEDGE BASE</span><h2>Knowledge Base</h2><div class="panel"><p>คลังความรู้ส่วนตัว · ยังไม่เชื่อมต่อแหล่งข้อมูลภายนอก</p><button class="secondary" data-view="memory">ไปที่ Memory Center</button></div></section>
+<section id="view-workflows" class="view">
+<div class="section-head"><div><span class="kicker">WORKFLOW DESIGNER</span><h2>Workflows</h2></div><span class="chip">MANUAL RUN ONLY</span></div>
+<div class="panel"><p>สร้างและบันทึกลำดับขั้นตอนเป็นแผนงานได้ การบันทึกยังไม่สั่งให้ระบบภายนอกทำงานอัตโนมัติ</p><form id="workflowForm" class="task-form"><label for="workflowName">ชื่อ Workflow</label><input id="workflowName" maxlength="100" placeholder="เช่น ตรวจสอบโปรเจกต์ก่อนส่ง" required><label for="workflowStep">ขั้นตอน</label><input id="workflowStep" maxlength="180" placeholder="เพิ่มขั้นตอนหนึ่งรายการ"><button class="secondary" id="addSavedWorkflowStep" type="button">เพิ่มขั้นตอน</button><div id="workflowSteps" class="workflow-saved-steps"></div><button class="primary" type="submit">บันทึก Workflow</button></form><div class="task-toolbar"><strong>Workflow ที่บันทึก</strong></div><div id="workflowList" class="task-list"></div></div></section>
+<section id="view-security" class="view placeholder-view"><span class="kicker">PROTECTION</span><h2>Security Center</h2><div class="panel"><p>ข้อมูลในรุ่นนี้จัดเก็บใน browser storage ของอุปกรณ์ ไม่มีระบบสแกนมัลแวร์หรือเฝ้าระวังระบบปฏิบัติการ</p></div></section>
+<section id="view-settings" class="view placeholder-view"><span class="kicker">CONFIGURATION</span><h2>Settings</h2><div class="panel"><p>JARVIS · Local-first prototype</p><p class="hint">การประมวลผล AI ต้องโหลดโมเดลในหน้า AI Core ก่อนใช้งาน</p><button class="secondary" data-view="brain">เปิด AI Core</button><hr><h3>สำรองและกู้คืนข้อมูล</h3><p class="hint">ส่งออกความจำ สกิล ประวัติแชต และโปรเจกต์เป็นไฟล์ JSON เก็บไว้ในอุปกรณ์</p><button id="backupAll" class="secondary">ส่งออกข้อมูลทั้งหมด</button> <label class="secondary import-label" for="restoreBackup">นำเข้าข้อมูลสำรอง</label><input id="restoreBackup" type="file" accept="application/json,.json" hidden><p id="backupStatus" class="hint" role="status"></p></div></section>
+
+<section id="view-project" class="view project-view">
+  <div class="project-heading">
+    <div class="project-heading-icon">▱</div>
+    <div class="project-heading-title"><span class="kicker">PROJECT WORKSPACE</span><h2>สร้างโปรเจกต์ใหม่</h2><small>Create New Project</small></div>
+    <div class="project-steps"><span class="current">1 <small>แนวคิด</small></span><i></i><span>2 <small>ตั้งค่า</small></span><i></i><span>3 <small>เครื่องมือ</small></span><i></i><span>4 <small>ทีม AI</small></span><i></i><span>5 <small>แผนงาน</small></span><i></i><span>6 <small>สร้าง</small></span></div>
   </div>
-  <div id="thinking" class="thinking hidden"><span class="dots"></span> กำลังประมวลผล...</div>
-  <form id="chatForm" class="composer">
-    <textarea id="messageInput" rows="1" placeholder="พิมพ์ข้อความถึง JARVIS..." aria-label="ข้อความถึง JARVIS"></textarea>
-    <button id="sendBtn" class="send" type="submit" aria-label="ส่งข้อความ">➤</button>
-  </form>
-  <p class="hint">คำตอบสร้างจากโมเดลที่โหลดไว้ในอุปกรณ์ · อาจใช้เวลาตอบตามขนาดโมเดล</p>
+
+  <div class="project-top-grid">
+    <section class="project-box type-box">
+      <div class="project-box-title">ประเภทโปรเจกต์ <small>(PROJECT TYPE)</small></div>
+      <div class="project-type-grid">
+        <button class="project-type selected" data-type="3D / โมเดล"><b>⬡</b><strong>3D / โมเดล</strong><small>Model · Character · Prop</small></button>
+        <button class="project-type" data-type="งานออกแบบ"><b>✎</b><strong>งานออกแบบ</strong><small>Design · Artwork</small></button>
+        <button class="project-type" data-type="งานวิจัย"><b>◎</b><strong>งานวิจัย</strong><small>Research · Analysis</small></button>
+        <button class="project-type" data-type="ภาพยนตร์ / คอนเทนต์"><b>▣</b><strong>ภาพยนตร์ / คอนเทนต์</strong><small>Film · Content · Story</small></button>
+        <button class="project-type" data-type="เกม / ม็อด"><b>♧</b><strong>เกม / ม็อด</strong><small>Game · Mod · World</small></button>
+        <button class="project-type" data-type="แอป / ระบบ"><b>◇</b><strong>แอป / ระบบ</strong><small>App · System · AI</small></button>
+        <button class="project-type" data-type="เขียนเนื้อหา"><b>▤</b><strong>เขียนเนื้อหา</strong><small>Writing · Novel · Script</small></button>
+        <button class="project-type" data-type="โปรเจกต์ผสม"><b>▱</b><strong>โปรเจกต์ผสม</strong><small>Multi-Project</small></button>
+        <button class="project-type" data-type="กำหนดเอง"><b>＋</b><strong>กำหนดเอง</strong><small>Custom</small></button>
+      </div>
+    </section>
+
+    <section class="project-holo">
+      <div class="project-holo-orbit"></div><div class="project-holo-orbit second"></div>
+      <div class="project-folder">＋</div><div class="project-holo-caption">PROJECT INITIALIZATION</div>
+    </section>
+
+    <section class="project-box details-box">
+      <div class="project-box-title">รายละเอียดโปรเจกต์ <small>(PROJECT DETAILS)</small></div>
+      <label for="projectName">ชื่อโปรเจกต์</label><input id="projectName" value="" placeholder="ตั้งชื่อโปรเจกต์ของคุณ">
+      <label for="projectDescription">คำอธิบาย (สั้น ๆ)</label><textarea id="projectDescription" rows="3" placeholder="อธิบายเป้าหมายของโปรเจกต์..."></textarea>
+      <label>ขอบเขต / สไตล์</label>
+      <div class="project-tags"><button>สมจริง</button><button>แฟนตาซี</button><button>ไซไฟ</button><button>แฟชั่น</button><button>ภาพยนตร์</button><button>＋ เพิ่มแท็ก</button></div>
+    </section>
+
+    <section class="project-box template-box">
+      <div class="project-box-title">เทมเพลตโปรเจกต์ <small>(TEMPLATES)</small></div>
+      <div class="template-grid">
+        <button class="template-card" data-template="ภาพยนตร์"><span class="template-art movie">◉</span><b>ภาพยนตร์</b></button>
+        <button class="template-card" data-template="ตัวละคร"><span class="template-art character">♙</span><b>ตัวละคร</b></button>
+        <button class="template-card" data-template="โลก / ฉาก"><span class="template-art world">⌂</span><b>โลก / ฉาก</b></button>
+        <button class="template-card" data-template="ไอเทม / อาวุธ"><span class="template-art item">⚔</span><b>ไอเทม / อาวุธ</b></button>
+        <button class="template-card" data-template="เกม / ม็อด"><span class="template-art game">▣</span><b>เกม / ม็อด</b></button>
+        <button class="template-card" data-template="แอป / AI"><span class="template-art app">⌘</span><b>แอป / AI</b></button>
+      </div>
+    </section>
+  </div>
+
+  <section class="project-box tools-box">
+    <div class="project-tools-head"><div class="project-box-title">เครื่องมือสร้างโปรเจกต์ <small>(PROJECT TOOLS)</small></div><div class="tool-tabs"><button class="active">ทั้งหมด</button><button>สร้างโมเดล 3D</button><button>ออกแบบภาพ</button><button>เขียนเนื้อหา</button><button>วางแผนงาน</button><button>จัดการไฟล์</button><button>วิเคราะห์ข้อมูล</button></div></div>
+    <div class="project-tool-grid">
+      <button class="project-tool"><b>⬡</b><strong>AI 3D Generator</strong><small>สร้างโมเดล 3D จากข้อความ/ภาพ</small></button>
+      <button class="project-tool"><b>▧</b><strong>Image Generator</strong><small>สร้างภาพคอนเซปต์และอ้างอิง</small></button>
+      <button class="project-tool"><b>♙</b><strong>Character Studio</strong><small>ออกแบบตัวละครและชุด</small></button>
+      <button class="project-tool"><b>♜</b><strong>World Builder</strong><small>สร้างโลก ฉาก และสภาพแวดล้อม</small></button>
+      <button class="project-tool"><b>▤</b><strong>Script Writer</strong><small>เขียนสคริปต์และเนื้อเรื่อง</small></button>
+      <button class="project-tool"><b>☷</b><strong>Project Planner</strong><small>วางแผนงานและไทม์ไลน์</small></button>
+      <button class="project-tool"><b>▱</b><strong>Asset Manager</strong><small>จัดการไฟล์และทรัพยากร</small></button>
+      <button class="project-tool"><b>⌘</b><strong>Workflow Builder</strong><small>กำหนดลำดับขั้นตอนอัตโนมัติ</small></button>
+    </div>
+  </section>
+
+  <div class="project-bottom-grid">
+    <section class="project-box team-box"><div class="project-box-title">ทีม AI สำหรับโปรเจกต์ <small>(AI PROJECT TEAM)</small><button id="addProjectAgent">＋ เพิ่ม AI Agent</button></div>
+      <div class="project-agent"><span>◉</span><div><b>Research Agent</b><small>ค้นคว้าและรวบรวมข้อมูล</small></div><input type="checkbox" checked></div>
+      <div class="project-agent"><span>◈</span><div><b>Design Agent</b><small>ออกแบบภาพ / คอนเซปต์</small></div><input type="checkbox" checked></div>
+      <div class="project-agent"><span>⬡</span><div><b>3D Agent</b><small>สร้างโมเดล 3D / ปรับแต่ง</small></div><input type="checkbox" checked></div>
+      <div class="project-agent"><span>▤</span><div><b>Writing Agent</b><small>เขียนเนื้อหา / เรื่องราว</small></div><input type="checkbox"></div>
+    </section>
+    <section class="project-box workflow-box"><div class="project-box-title">โฟลว์การทำงาน <small>(WORKFLOW BUILDER)</small></div>
+      <div class="workflow-line"><span>เริ่มต้น</span><i>→</i><span>ค้นคว้าข้อมูล</span><i>→</i><span>ออกแบบคอนเซปต์</span><i>→</i><span>สร้างโมเดล 3D</span><i>→</i><span>ตรวจสอบ</span></div>
+      <div class="workflow-actions"><button id="addWorkflowStep">＋ เพิ่มขั้นตอน</button><button>เทมเพลตเวิร์กโฟลว์</button><button>⚙ ตั้งค่า</button></div>
+    </section>
+    <section class="project-box plan-box"><div class="project-box-title">แผนงานและกำหนดการ <small>(PROJECT PLAN)</small></div>
+      <div class="plan-row"><span>1</span><b>ค้นคว้าและเตรียมข้อมูล</b><em>พร้อมตั้งค่า</em></div>
+      <div class="plan-row"><span>2</span><b>ออกแบบคอนเซปต์</b><em>รอเริ่ม</em></div>
+      <div class="plan-row"><span>3</span><b>สร้างชิ้นงานหลัก</b><em>รอเริ่ม</em></div>
+      <div class="plan-row"><span>4</span><b>ตรวจสอบและปรับปรุง</b><em>รอเริ่ม</em></div>
+      <div class="plan-row"><span>5</span><b>สรุปและส่งออก</b><em>รอเริ่ม</em></div>
+    </section>
+  </div>
+  <div class="project-footer-actions"><button id="saveProjectDraft" class="secondary">▣ บันทึกแบบร่าง</button><button id="loadProjectDraft" class="secondary">▱ โหลดโปรเจกต์</button><button class="secondary">⚙ ตั้งค่าเพิ่มเติม</button><button id="startProject" class="project-start">➤ สร้างโปรเจกต์ (Start Project)</button><button class="secondary" data-view="dashboard">× ยกเลิก</button></div>
+  <p id="projectNotice" class="project-notice" role="status" aria-live="polite">เลือกประเภทโปรเจกต์ กรอกรายละเอียด และเลือกเครื่องมือก่อนเริ่มต้นได้เลย</p><section class="project-box saved-projects-box"><div class="project-box-title">โปรเจกต์ของฉัน <small>(SAVED PROJECTS)</small></div><div id="savedProjects" class="saved-projects"><p class="hint">ยังไม่มีโปรเจกต์ที่บันทึกไว้</p></div></section>
 </section>
 
-<section id="view-brain" class="view">
-  <div class="section-head"><div><span class="kicker">MODEL MANAGEMENT</span><h2>Core Brain</h2></div><span class="chip">WEBGPU</span></div>
-  <div class="panel model-panel">
-    <div class="panel-top"><div class="model-icon">◈</div><div><b>Local Model Runtime</b><small>WebLLM · WebGPU · no inference API</small></div></div>
-    <label for="modelSelect">เลือกโมเดล</label>
-    <select id="modelSelect">
-      <option value="Qwen3.5-2B-q4f16_1-MLC">Qwen3.5 2B · Q4 · ประมาณ 2.2 GB VRAM</option>
-      <option value="Qwen3.5-0.8B-q4f16_1-MLC">Qwen3.5 0.8B · Q4 · ประมาณ 1.6 GB VRAM</option>
-      <option value="Qwen3.5-4B-q4f16_1-MLC">Qwen3.5 4B · Q4 · ประมาณ 3.8 GB VRAM · ทดลอง</option>
-    </select>
-    <div class="model-note">แนะนำเริ่มจาก 2B บน iPhone 16 ก่อน ส่วน 4B เป็นโหมดทดลอง เพราะต้องใช้หน่วยความจำร่วมกับ iOS และ Safari</div>
-    <button id="loadModel" class="primary">โหลดโมเดล AI</button>
-    <div class="progress-wrap"><div class="progress-track"><div id="progressBar"></div></div><p id="progressText">ยังไม่ได้โหลดโมเดล</p></div>
-  </div>
-  <div class="panel capability">
-    <h3>ตรวจสอบอุปกรณ์</h3>
-    <div class="checkrow"><span>WebGPU</span><b id="gpuStatus" class="muted">กำลังตรวจสอบ…</b></div>
-    <div class="checkrow"><span>Browser storage</span><b id="storageStatus" class="muted">กำลังตรวจสอบ…</b></div>
-    <div class="checkrow"><span>Model runtime</span><b id="runtimeStatus" class="muted">ยังไม่โหลด</b></div>
-  </div>
-  <p class="disclaimer">การโหลดโมเดลครั้งแรกต้องใช้อินเทอร์เน็ตและอาจดาวน์โหลดข้อมูลหลาย GB หลังโหลดแล้วตัวโมเดลจะประมวลผลในเครื่อง อย่างไรก็ตาม iOS อาจปิดแท็บเมื่อใช้หน่วยความจำมาก และการเก็บโมเดลข้ามการเปิดแอปขึ้นกับพื้นที่จัดเก็บของ Safari</p>
-</section>
-
-<section id="view-skills" class="view">
-  <div class="section-head"><div><span class="kicker">CAPABILITY MANAGEMENT</span><h2>Dual Skill Center</h2></div><span class="chip">2 LAYERS</span></div>
-  <div class="skill-title"><div><h3>General Skills</h3><p>ทักษะเสริมสำหรับงานเฉพาะด้าน</p></div><span class="pill">INSTALLABLE</span></div>
-  <div id="generalList" class="skill-list"></div>
-  <div class="skill-title"><div><h3>Core Brain Skills</h3><p>แนวทางความสามารถที่ส่งเข้า system prompt</p></div><span class="pill core">CORE</span></div>
-  <div id="coreList" class="skill-list"></div>
-  <div class="panel add-panel"><h3>เพิ่ม Skill Prompt</h3><input id="skillName" placeholder="ชื่อสกิล"><select id="skillType"><option value="general">General Skill</option><option value="core">Core Brain Skill</option></select><textarea id="skillPrompt" rows="3" placeholder="อธิบายว่าสกิลนี้ควรช่วย JARVIS อย่างไร"></textarea><button id="addSkill" class="primary">เพิ่มสกิล</button></div>
-  <p class="disclaimer">สกิลในรุ่นนี้เป็นคำสั่ง/แนวทางที่เพิ่มลงในบริบทของโมเดล ไม่ใช่การติดตั้งโค้ดภายนอกหรือการฝึกน้ำหนักโมเดลโดยตรง</p>
-</section>
-
-<section id="view-memory" class="view">
-  <div class="section-head"><div><span class="kicker">PERSONAL KNOWLEDGE</span><h2>Memory Center</h2></div><span class="chip">ON DEVICE</span></div>
-  <div class="panel add-panel"><h3>บันทึกความจำ</h3><textarea id="memoryInput" rows="4" placeholder="ข้อมูลที่ต้องการให้ JARVIS จำ..."></textarea><button id="saveMemory" class="primary">บันทึก</button></div>
-  <div class="memory-tools"><input id="memorySearch" placeholder="ค้นหาความจำ..."><button id="exportData" class="secondary">ส่งออกข้อมูล</button></div>
-  <div id="memoryList" class="memory-list"></div>
-  <p class="disclaimer">ความจำถูกเก็บไว้ในพื้นที่จัดเก็บของเบราว์เซอร์บนอุปกรณ์นี้ ควรส่งออกสำรองข้อมูลเป็นระยะ</p>
-</section>
-</main>
-<footer>JARVIS · YOUR DEVICE · YOUR DATA</footer>
-</div>
-<script type="module" src="app.js"></script>
+</main><footer>JARVIS v0.8 · COMMAND CENTER · PRIVATE · ON DEVICE</footer>
+</div></div><div id="sideScrim" class="side-scrim"></div><script type="module" src="app.js"></script>
 </body></html>

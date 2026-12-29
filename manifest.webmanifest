@@ -1,11 +1,11 @@
 {
-  "name": "JARVIS Local AI",
+  "name": "JARVIS Command Center",
   "short_name": "JARVIS",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#06101d",
-  "theme_color": "#07111f",
+  "background_color": "#10091e",
+  "theme_color": "#10091e",
   "description": "Private on-device AI assistant",
   "icons": [
     {

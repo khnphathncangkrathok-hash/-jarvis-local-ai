@@ -1,37 +1,35 @@
-JARVIS v0.3 Local AI — iPhone PWA
+JARVIS v0.9 — CONNECTED LOCAL CORE
 
-รุ่นนี้เพิ่มการรันโมเดล AI จริงภายในเบราว์เซอร์ด้วย WebLLM + WebGPU
-ไม่มีการส่ง prompt ไปยัง AI inference API ของบริษัทอื่น
+รุ่นนี้ต่อยอดจาก v0.8 และเพิ่มการเชื่อมข้อมูลระหว่างส่วนประกอบภายในแอปที่ทำงานได้บนเบราว์เซอร์
 
-โมเดลที่มีในตัวเลือก:
-- Qwen3.5-2B-q4f16_1-MLC (ค่าเริ่มต้น; estimated VRAM 2.2 GB)
-- Qwen3.5-0.8B-q4f16_1-MLC (รุ่นเล็กสำหรับทดสอบ)
-- Qwen3.5-4B-q4f16_1-MLC (ทดลอง; estimated VRAM 3.8 GB)
+สิ่งที่ใช้งานได้จริงใน v0.9
+- Task Center: เพิ่มงาน ระบุรายละเอียด/ความสำคัญ เปลี่ยนสถานะ และลบงานได้
+- Agent Role Manager: เปิด/ปิดบทบาท AI และส่งบทบาทที่เปิดไว้เป็นบริบทให้ Local AI ในหน้าแชต
+- Workflow Designer: เพิ่มขั้นตอนและบันทึก/ลบแผน Workflow ได้ (เป็นแผนที่บันทึกไว้ ยังไม่รันอัตโนมัติ)
+- Backup/Restore: สำรองและนำเข้าข้อมูล Skills, Memory, Chat, Projects, Tasks, Workflows, Agent roles และธีม
+- Project Studio: บันทึก/เปิด/ลบรายการโปรเจกต์
+- Skills และ Memory: ถูกนำไปประกอบ System Prompt ของโมเดล Local เมื่อโหลดโมเดลสำเร็จ
 
-ข้อกำหนด:
-- Safari/iOS ที่มี WebGPU (Safari 26 / iOS 26 ขึ้นไปตามข้อมูล WebKit)
-- เปิดผ่าน HTTPS
-- ต้องใช้อินเทอร์เน็ตครั้งแรกเพื่อโหลด runtime และโมเดล
-- โมเดลถูกเก็บใน browser cache; การคงอยู่ของ cache ขึ้นกับระบบจัดเก็บและพื้นที่ว่างของ Safari
-- การทำงานหนักอาจทำให้ Safari ปิดแท็บเมื่อหน่วยความจำไม่พอ
-- เริ่มจาก 2B ก่อน; ทดลอง 4B เมื่อมีพื้นที่ว่างและยอมรับความเสี่ยงที่โหลดไม่สำเร็จ
+วิธีอัปเดต
+1. ดาวน์โหลดและแตกไฟล์ ZIP นี้ในแอป Files
+2. เปิด Repository เดิมของ JARVIS บน GitHub
+3. เลือก Add file > Upload files
+4. อัปโหลดไฟล์ในโฟลเดอร์นี้ทับไฟล์เดิม: index.html, style.css, app.js, sw.js, manifest.webmanifest, icon.svg และ README-TH.txt
+5. กด Commit changes
+6. เปิด GitHub Pages URL เดิม แล้วรีเฟรช หากเห็นหน้าเก่าให้ปิดแท็บแล้วเปิดใหม่
 
-ติดตั้งจาก iPhone:
-1. แตกไฟล์ ZIP ในแอป Files
-2. สร้าง GitHub repository ใหม่แบบ Public ชื่อ jarvis-local-ai
-3. อัปโหลดไฟล์ทั้งหมดในโฟลเดอร์นี้ไปที่ root ของ repository
-4. Settings > Pages > Deploy from a branch > main > /(root)
-5. รอให้ GitHub Pages เผยแพร่เว็บไซต์
-6. เปิด URL ผ่าน Safari > Share > Add to Home Screen
-7. เปิด JARVIS > สมอง AI > เลือก Qwen3.5 2B > โหลดโมเดล
-8. รอจน progress สำเร็จ แล้วกลับหน้า สนทนา
+ข้อจำกัดที่ยังมี
+- การแชตต้องโหลดโมเดล WebLLM ที่รองรับ WebGPU ก่อน โมเดลและความเข้ากันได้ยังต้องทดสอบบนอุปกรณ์จริง
+- Agent เป็นบทบาท/บริบทใน system prompt ไม่ใช่ AI หลายตัวที่รันพร้อมกันหรือทำงานเบื้องหลัง
+- Workflow เป็นแผนงานที่บันทึกได้ แต่ยังไม่เชื่อมต่อ API หรือรันงานภายนอก
+- Research สด, Browser control, Image/3D generation, Voice, device control และ security scanning ยังไม่เชื่อมระบบจริง
+- ข้อมูลเก็บใน browser storage ของอุปกรณ์นี้ อาจหายได้เมื่อข้อมูลเว็บไซต์ถูกล้าง ควรสำรองเป็นระยะ
+- GitHub Pages เป็นเว็บสาธารณะ: ห้ามเก็บ API key, รหัสผ่าน หรือข้อมูลลับใน source code
 
-หมายเหตุด้านความสามารถ:
-- นี่เป็น PWA ที่รันโมเดลภาษาในเบราว์เซอร์จริง ไม่ใช่แอป native ที่ลงจาก App Store
-- Core Brain Skills และ General Skills จะถูกนำไปประกอบเป็น system prompt เท่านั้น
-- Skills ยังไม่สามารถรันโค้ดภายนอกหรือควบคุมอุปกรณ์
-- Memory ใช้ localStorage ของเบราว์เซอร์ และมีปุ่มส่งออก JSON
-- ยังไม่มี image/video/3D generation, voice, web search, autonomous background agents หรือ native iOS permissions
-- Qwen3.5 4B มีให้เลือก แต่ต้องทดสอบจริงบนเครื่อง; รุ่น 2B เป็นค่าเริ่มต้นที่ระมัดระวังกว่า
-- WebLLM runtime โหลดจาก esm.run CDN; โมเดลโหลดจากแหล่งโมเดลที่ WebLLM กำหนดไว้
-- ไม่ใส่ secret/API key ในไฟล์ frontend
+นี่เป็น PWA prototype ที่เพิ่มระบบจัดการข้อมูลภายในจริง ไม่ใช่ระบบ AI agent อัตโนมัติเต็มรูปแบบ
+
+
+อัปเดต v1.1: ใช้ธีมพื้นฐานสีม่วงเข้มและเขียว พร้อมตั้งค่าสีม่วงเป็นค่าเริ่มต้นของตัวเลือกธีม ปรับปรุงชื่อแคชเพื่อให้เบราว์เซอร์โหลดไฟล์เวอร์ชันใหม่
+
+
+หมายเหตุธีม v1.2: ปรับโทนหลักเป็นม่วงเข้ม/ม่วงเรืองแสง และคงสีเขียวเป็นสีสถานะและจุดเน้น
