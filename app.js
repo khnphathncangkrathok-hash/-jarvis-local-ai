@@ -127,15 +127,32 @@ document.getElementById("addProjectAgent")?.addEventListener("click", () => {
 
 // Global theme selector: one coordinated color treatment across the entire JARVIS UI.
 const savedHue = localStorage.getItem("jarvisThemeHue") || "0";
-document.documentElement.style.setProperty("--jarvis-hue", savedHue + "deg");
+const savedCustom = localStorage.getItem("jarvisThemeCustom") || "";
+function applyJarvisHue(hue, custom = "") {
+  document.documentElement.style.setProperty("--jarvis-hue", `${hue}deg`);
+  localStorage.setItem("jarvisThemeHue", String(hue));
+  if (custom) localStorage.setItem("jarvisThemeCustom", custom);
+  else localStorage.removeItem("jarvisThemeCustom");
+  document.querySelectorAll(".theme-swatch").forEach(x => x.classList.toggle("active", !custom && x.dataset.hue === String(hue)));
+  const picker = document.getElementById("customThemeColor");
+  if (picker && custom) picker.value = custom;
+}
+function hexHue(hex) {
+  const raw = hex.replace("#", "");
+  const r = parseInt(raw.slice(0,2),16)/255, g = parseInt(raw.slice(2,4),16)/255, b = parseInt(raw.slice(4,6),16)/255;
+  const max = Math.max(r,g,b), min = Math.min(r,g,b), d = max-min;
+  let h = 0;
+  if (d) { if(max===r) h=((g-b)/d)%6; else if(max===g) h=(b-r)/d+2; else h=(r-g)/d+4; h*=60; }
+  return (h+360)%360;
+}
+applyJarvisHue(savedCustom ? hexHue(savedCustom)-275 : savedHue, savedCustom);
 document.querySelectorAll(".theme-swatch").forEach((swatch) => {
-  swatch.classList.toggle("active", swatch.dataset.hue === savedHue);
-  swatch.addEventListener("click", () => {
-    const hue = swatch.dataset.hue || "0";
-    document.documentElement.style.setProperty("--jarvis-hue", hue + "deg");
-    localStorage.setItem("jarvisThemeHue", hue);
-    document.querySelectorAll(".theme-swatch").forEach(x => x.classList.toggle("active", x === swatch));
-  });
+  swatch.classList.toggle("active", !savedCustom && swatch.dataset.hue === savedHue);
+  swatch.addEventListener("click", () => applyJarvisHue(swatch.dataset.hue || "0"));
+});
+document.getElementById("customThemeColor")?.addEventListener("input", (event) => {
+  const color = event.target.value;
+  applyJarvisHue(hexHue(color)-275, color);
 });
 
 

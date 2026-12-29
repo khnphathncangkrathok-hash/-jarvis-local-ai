@@ -1,4 +1,4 @@
-const CACHE="jarvis-v11-purple-green";
+const CACHE="jarvis-v13-visual-core";
 const FILES=["./","./index.html","./style.css","./app.js","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES);await self.skipWaiting()})()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key.startsWith("jarvis-")&&key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));

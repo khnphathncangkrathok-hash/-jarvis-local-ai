@@ -27,3 +27,34 @@ body{background:radial-gradient(ellipse at 56% -20%,#3b155c 0,transparent 42%),l
 
 /* v0.9 connected local workspace modules */
 .task-form{display:grid;gap:8px;max-width:760px}.task-form label{font-size:12px;color:var(--muted,#b9a6d0);margin-top:6px}.task-form input,.task-form textarea,.task-form select,.task-controls select{width:100%;box-sizing:border-box;border:1px solid var(--line,#54336e);border-radius:9px;background:#0d0a1b;color:var(--text,#f5eaff);padding:11px;font:inherit}.task-form textarea{resize:vertical}.task-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 10px}.task-list{display:grid;gap:10px}.task-row,.agent-registry-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px;border:1px solid var(--line,#54336e);border-radius:12px;background:rgba(8,7,20,.5)}.task-main{min-width:0;flex:1}.task-main strong,.agent-registry-row strong{display:block;color:var(--text,#f5eaff)}.task-main p{margin:5px 0;color:var(--muted,#b9a6d0);white-space:pre-wrap;overflow-wrap:anywhere}.task-main small,.agent-registry-row small{display:block;color:var(--muted,#9c88b5);font-size:11px;margin-top:5px}.task-controls{display:flex;align-items:center;gap:7px;min-width:150px}.task-controls select{max-width:150px}.agent-registry{display:grid;gap:10px;margin-top:15px}.agent-registry-row>div{min-width:0;flex:1}.workflow-saved-steps{display:grid;gap:7px}.workflow-step-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid var(--line,#54336e);border-radius:8px}.workflow-step-row span{overflow-wrap:anywhere}.workflow-step-row button{flex-shrink:0}@media(max-width:600px){.task-row,.agent-registry-row{align-items:stretch;flex-direction:column}.task-controls{min-width:0}.task-controls select{flex:1;max-width:none}.agent-registry-row button{width:100%}}
+
+/* v1.3: mobile navigation layering fix. The scrim is now inside .app-shell,
+   so the drawer's higher z-index remains above the dimming layer. */
+.sidebar{z-index:30;isolation:isolate;pointer-events:auto}
+.side-scrim{display:none;position:fixed;inset:0;background:rgba(2,1,8,.62);backdrop-filter:blur(2px);z-index:20}
+.side-scrim.show{display:block}
+.sidebar.open{transform:translateX(0);visibility:visible}
+.side-link{position:relative;z-index:31;min-height:42px;color:#f0e5ff;text-shadow:0 1px 4px #0008;cursor:pointer;touch-action:manipulation}
+.side-link span{color:#dfb8ff;text-shadow:0 0 9px #b65aff88}
+.side-link.active{color:#fff;background:linear-gradient(100deg,#63299a,#2a1744);border-color:#d39aff;box-shadow:inset 3px 0 #f1caff,0 0 16px #b65aff44}
+.close-side{position:relative;z-index:32;cursor:pointer;color:#fff!important}
+@media(max-width:650px){.sidebar{z-index:30;box-shadow:12px 0 40px #000b}.side-scrim{z-index:20}.sidebar.open .side-link{opacity:1;filter:none}.sidebar.open .side-brand,.sidebar.open .side-caption,.sidebar.open .voice-card,.sidebar.open .side-foot{opacity:1;filter:none}}
+
+/* v1.3: expanded coordinated theme palette and custom color control. */
+.theme-picker{gap:6px;max-width:min(52vw,520px);overflow-x:auto;scrollbar-width:none}
+.theme-picker::-webkit-scrollbar{display:none}
+.theme-swatch.cyan{background:#16c9e8}.theme-swatch.mint{background:#54e2bd}.theme-swatch.orange{background:#ff8a38}.theme-swatch.red{background:#ed3d5b}.theme-swatch.ice{background:#dceaff}
+.custom-theme{position:relative;display:grid;place-items:center;width:19px;height:19px;flex:0 0 19px;border:1px solid #fff9;border-radius:50%;color:#fff;font-size:12px;cursor:pointer;overflow:hidden;background:conic-gradient(#ff4d4d,#ffe34d,#48e58b,#4bdcff,#8764ff,#ff4bc8,#ff4d4d)}
+.custom-theme input{position:absolute;inset:-6px;width:32px;height:32px;opacity:0;cursor:pointer}
+.theme-swatch{flex:0 0 14px}
+
+/* v1.3: more dimensional, restrained technical surfaces (not cartoon styling). */
+.panel{position:relative;isolation:isolate;box-shadow:inset 0 1px 0 #fff1, inset 0 -18px 32px #05020b55, 0 12px 28px #0005}
+.panel:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,#ffffff0b,transparent 28%,transparent 72%,#b96cff0a);z-index:-1}
+.core-orb{background:radial-gradient(circle at 32% 24%,#e8caff 0%,#a45ad4 7%,#512071 26%,#211035 53%,#090611 78%);box-shadow:0 0 22px #d28aff88,inset -18px -22px 34px #030108,inset 10px 8px 22px #f4d7ff55,0 0 82px #9d43e855}
+.core-orb:before{border-width:2px;box-shadow:0 0 18px #d69aff88,inset 0 0 14px #c77aff33}
+.core-orb:after{border-width:1px;box-shadow:inset 0 0 22px #b66cff44,0 0 16px #b66cff55}
+.orbit{box-shadow:0 0 9px #d59aff33,inset 0 0 8px #d59aff18}
+.status-icon,.agent-symbol,.project-tool b,.model-icon{box-shadow:inset 0 1px 0 #fff2,inset 0 -7px 12px #0005,0 0 12px #a95ce033}
+.side-link,.top-actions button,.menu-button,.theme-swatch{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,.side-link:focus-visible{outline:2px solid #e8b8ff;outline-offset:2px}
