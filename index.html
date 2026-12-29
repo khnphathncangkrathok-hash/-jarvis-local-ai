@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>JARVIS · Local AI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="brand"><div class="reactor"><span></span></div><div><strong>J.A.R.V.I.S.</strong><small>PERSONAL LOCAL INTELLIGENCE</small></div></div>
+  <div class="online"><i></i><span id="runtimeBadge">RUNTIME NOT LOADED</span></div>
+</header>
+<section class="hero">
+  <div class="eyebrow">PRIVATE · ON-DEVICE · YOURS</div>
+  <h1>Good evening.</h1>
+  <p>ระบบผู้ช่วย AI ส่วนตัวที่ประมวลผลโมเดลบนอุปกรณ์ของคุณ</p>
+  <div class="hero-grid">
+    <div class="metric"><span>AI ENGINE</span><b id="engineMetric">NOT READY</b></div>
+    <div class="metric"><span>ACTIVE SKILLS</span><b id="skillMetric">4</b></div>
+    <div class="metric"><span>MEMORY ITEMS</span><b id="memoryMetric">0</b></div>
+  </div>
+</section>
+<nav class="nav">
+  <button class="navbtn active" data-view="chat">สนทนา</button>
+  <button class="navbtn" data-view="brain">สมอง AI</button>
+  <button class="navbtn" data-view="skills">Skills</button>
+  <button class="navbtn" data-view="memory">ความจำ</button>
+</nav>
+<main>
+<section id="view-chat" class="view active">
+  <div class="section-head"><div><span class="kicker">CORE INTERFACE</span><h2>AI Conversation</h2></div><span class="chip">LOCAL INFERENCE</span></div>
+  <div id="chatLog" class="chatlog">
+    <div class="bubble assistant"><span class="speaker">JARVIS</span><p>สวัสดีครับ ผมคือ JARVIS รุ่นทดลองที่ใช้โมเดล AI ภายในเบราว์เซอร์ เมื่อโหลดโมเดลสำเร็จแล้ว ข้อความจะถูกประมวลผลบนอุปกรณ์นี้ ไม่ส่งไปยัง AI API</p></div>
+  </div>
+  <div id="thinking" class="thinking hidden"><span class="dots"></span> กำลังประมวลผล...</div>
+  <form id="chatForm" class="composer">
+    <textarea id="messageInput" rows="1" placeholder="พิมพ์ข้อความถึง JARVIS..." aria-label="ข้อความถึง JARVIS"></textarea>
+    <button id="sendBtn" class="send" type="submit" aria-label="ส่งข้อความ">➤</button>
+  </form>
+  <p class="hint">คำตอบสร้างจากโมเดลที่โหลดไว้ในอุปกรณ์ · อาจใช้เวลาตอบตามขนาดโมเดล</p>
+</section>
+
+<section id="view-brain" class="view">
+  <div class="section-head"><div><span class="kicker">MODEL MANAGEMENT</span><h2>Core Brain</h2></div><span class="chip">WEBGPU</span></div>
+  <div class="panel model-panel">
+    <div class="panel-top"><div class="model-icon">◈</div><div><b>Local Model Runtime</b><small>WebLLM · WebGPU · no inference API</small></div></div>
+    <label for="modelSelect">เลือกโมเดล</label>
+    <select id="modelSelect">
+      <option value="Qwen3.5-2B-q4f16_1-MLC">Qwen3.5 2B · Q4 · ประมาณ 2.2 GB VRAM</option>
+      <option value="Qwen3.5-0.8B-q4f16_1-MLC">Qwen3.5 0.8B · Q4 · ประมาณ 1.6 GB VRAM</option>
+      <option value="Qwen3.5-4B-q4f16_1-MLC">Qwen3.5 4B · Q4 · ประมาณ 3.8 GB VRAM · ทดลอง</option>
+    </select>
+    <div class="model-note">แนะนำเริ่มจาก 2B บน iPhone 16 ก่อน ส่วน 4B เป็นโหมดทดลอง เพราะต้องใช้หน่วยความจำร่วมกับ iOS และ Safari</div>
+    <button id="loadModel" class="primary">โหลดโมเดล AI</button>
+    <div class="progress-wrap"><div class="progress-track"><div id="progressBar"></div></div><p id="progressText">ยังไม่ได้โหลดโมเดล</p></div>
+  </div>
+  <div class="panel capability">
+    <h3>ตรวจสอบอุปกรณ์</h3>
+    <div class="checkrow"><span>WebGPU</span><b id="gpuStatus" class="muted">กำลังตรวจสอบ…</b></div>
+    <div class="checkrow"><span>Browser storage</span><b id="storageStatus" class="muted">กำลังตรวจสอบ…</b></div>
+    <div class="checkrow"><span>Model runtime</span><b id="runtimeStatus" class="muted">ยังไม่โหลด</b></div>
+  </div>
+  <p class="disclaimer">การโหลดโมเดลครั้งแรกต้องใช้อินเทอร์เน็ตและอาจดาวน์โหลดข้อมูลหลาย GB หลังโหลดแล้วตัวโมเดลจะประมวลผลในเครื่อง อย่างไรก็ตาม iOS อาจปิดแท็บเมื่อใช้หน่วยความจำมาก และการเก็บโมเดลข้ามการเปิดแอปขึ้นกับพื้นที่จัดเก็บของ Safari</p>
+</section>
+
+<section id="view-skills" class="view">
+  <div class="section-head"><div><span class="kicker">CAPABILITY MANAGEMENT</span><h2>Dual Skill Center</h2></div><span class="chip">2 LAYERS</span></div>
+  <div class="skill-title"><div><h3>General Skills</h3><p>ทักษะเสริมสำหรับงานเฉพาะด้าน</p></div><span class="pill">INSTALLABLE</span></div>
+  <div id="generalList" class="skill-list"></div>
+  <div class="skill-title"><div><h3>Core Brain Skills</h3><p>แนวทางความสามารถที่ส่งเข้า system prompt</p></div><span class="pill core">CORE</span></div>
+  <div id="coreList" class="skill-list"></div>
+  <div class="panel add-panel"><h3>เพิ่ม Skill Prompt</h3><input id="skillName" placeholder="ชื่อสกิล"><select id="skillType"><option value="general">General Skill</option><option value="core">Core Brain Skill</option></select><textarea id="skillPrompt" rows="3" placeholder="อธิบายว่าสกิลนี้ควรช่วย JARVIS อย่างไร"></textarea><button id="addSkill" class="primary">เพิ่มสกิล</button></div>
+  <p class="disclaimer">สกิลในรุ่นนี้เป็นคำสั่ง/แนวทางที่เพิ่มลงในบริบทของโมเดล ไม่ใช่การติดตั้งโค้ดภายนอกหรือการฝึกน้ำหนักโมเดลโดยตรง</p>
+</section>
+
+<section id="view-memory" class="view">
+  <div class="section-head"><div><span class="kicker">PERSONAL KNOWLEDGE</span><h2>Memory Center</h2></div><span class="chip">ON DEVICE</span></div>
+  <div class="panel add-panel"><h3>บันทึกความจำ</h3><textarea id="memoryInput" rows="4" placeholder="ข้อมูลที่ต้องการให้ JARVIS จำ..."></textarea><button id="saveMemory" class="primary">บันทึก</button></div>
+  <div class="memory-tools"><input id="memorySearch" placeholder="ค้นหาความจำ..."><button id="exportData" class="secondary">ส่งออกข้อมูล</button></div>
+  <div id="memoryList" class="memory-list"></div>
+  <p class="disclaimer">ความจำถูกเก็บไว้ในพื้นที่จัดเก็บของเบราว์เซอร์บนอุปกรณ์นี้ ควรส่งออกสำรองข้อมูลเป็นระยะ</p>
+</section>
+</main>
+<footer>JARVIS · YOUR DEVICE · YOUR DATA</footer>
+</div>
+<script type="module" src="app.js"></script>
+</body></html>
